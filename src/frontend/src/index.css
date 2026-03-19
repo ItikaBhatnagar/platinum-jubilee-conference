@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Conference design tokens (OKLCH) */
+    --hero-bg: 0.1 0.025 155;
+    --navy-bg: 0.16 0.045 240;
+    --moss: 0.4 0.1 148;
+    --moss-light: 0.52 0.12 148;
+    --beige-bg: 0.85 0.038 78;
+    --off-white: 0.96 0.018 78;
+    --pale-gold: 0.78 0.066 75;
+
+    /* shadcn tokens — light */
+    --background: 0.97 0.01 78;
+    --foreground: 0.14 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.14 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.14 0.02 240;
+    --primary: 0.4 0.1 148;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.95 0.02 78;
+    --secondary-foreground: 0.2 0.02 240;
+    --muted: 0.95 0.015 78;
+    --muted-foreground: 0.5 0.03 240;
+    --accent: 0.95 0.02 78;
+    --accent-foreground: 0.2 0.02 240;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.9 0.02 78;
+    --input: 0.9 0.02 78;
+    --ring: 0.4 0.1 148;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.97 0.01 78;
+    --sidebar-foreground: 0.14 0.02 240;
+    --sidebar-primary: 0.4 0.1 148;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0.02 78;
+    --sidebar-accent-foreground: 0.2 0.02 240;
+    --sidebar-border: 0.9 0.02 78;
+    --sidebar-ring: 0.4 0.1 148;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .topo-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--pale-gold)) 0%,
+      oklch(var(--off-white)) 50%,
+      oklch(var(--pale-gold)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
